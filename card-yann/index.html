@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Yann</title>
+<title>Yann Monier</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800&display=swap">
 <style>
-/* Page NFC de Yann — ATTI-NFC
-   VERSION PROVISOIRE : contenu à compléter (photo, bannière, métier, liens, email, tél, couleurs, code parrainage). */
+/* Page NFC de Yann Monier — ATTI-NFC
+   Reste à compléter : photo, bannière, couleurs, code parrainage. */
 :root {
   --bg: #f4f1ec;
   --ink: #141313;
@@ -33,7 +33,7 @@ body {
 .banner {
   aspect-ratio: 800 / 338; width: 100%; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
   background: linear-gradient(135deg, var(--ink) 0 55%, var(--accent) 55% 100%);
-  display: flex; align-items: flex-end; padding: 12px 14px; overflow: hidden;
+  display: flex; align-items: flex-start; padding: 12px 14px; overflow: hidden;
 }
 .banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .banner span { font-family: var(--display); color: #fff; font-size: 26px; letter-spacing: .06em; opacity: .9; }
@@ -92,12 +92,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 </head>
 <body>
 <div class="wrap">
-  <div class="banner"><span>YANN</span></div>
+  <div class="banner"><span>YATTI STUDIO</span></div>
 
   <div class="hero">
     <div class="photo" aria-hidden="true">Y</div>
-    <h1>Yann</h1>
-    <p class="role">Page en cours de création</p>
+    <h1>Yann Monier</h1>
+    <p class="role">Graphiste – Directeur artistique</p>
   </div>
 
   <button class="save" id="save" type="button">
@@ -107,21 +107,21 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 
   <p class="label">Mon travail <b>→</b></p>
   <div class="links">
-    <a class="link soon" href="#" aria-disabled="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
-      <span class="txt"><span>Mes liens</span><small>Bientôt disponibles</small></span><span class="arrow">→</span>
+    <a class="link" href="https://www.instagram.com/yatti.studio/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      <span class="txt"><span>Mon Instagram</span><small>@yatti.studio</small></span><span class="arrow">→</span>
     </a>
   </div>
 
   <p class="label">Me contacter <b>→</b></p>
   <div class="links">
-    <a class="link soon" href="#" aria-disabled="true">
+    <a class="link" href="mailto:yann.monier84@gmail.com">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-      <span class="txt"><small>Email</small><span>Bientôt disponible</span></span>
+      <span class="txt"><small>Email</small><span>yann.monier84@gmail.com</span></span>
     </a>
-    <a class="link soon" href="#" aria-disabled="true">
+    <a class="link" href="tel:+33631079235">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A18 18 0 013 5a2 2 0 012-2z"/></svg>
-      <span class="txt"><small>Téléphone</small><span>Bientôt disponible</span></span>
+      <span class="txt"><small>Téléphone</small><span>06 31 07 92 35</span></span>
     </a>
   </div>
 
@@ -137,11 +137,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 
 <script>
 document.getElementById('save').addEventListener('click', function () {
-  var vcard = ['BEGIN:VCARD','VERSION:3.0','N:;Yann;;;','FN:Yann',
+  var vcard = ['BEGIN:VCARD','VERSION:3.0','N:Monier;Yann;;;','FN:Yann Monier',
+    'TITLE:Graphiste - Directeur artistique','EMAIL:yann.monier84@gmail.com','TEL;TYPE=CELL:+33631079235',
     'URL:https://attilio-design.com/card-yann/','END:VCARD'].join('\r\n');
   var a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([vcard], {type: 'text/vcard'}));
-  a.download = 'Yann.vcf';
+  a.download = 'Yann-Monier.vcf';
   document.body.appendChild(a); a.click(); a.remove();
 });
 </script>
