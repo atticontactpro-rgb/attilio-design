@@ -585,7 +585,7 @@ function pay() {
   if (!state.myCode) state.myCode = makeCode();
   save();
   var payload = {
-    _subject: "Nouvelle commande carte NFC — " + (state.info.nom || ""), source: "Commande carte NFC",
+    _subject: "Nouvelle commande carte NFC — " + (state.info.nom || "") + " — parrain : " + (ref || "aucun"), source: "Commande carte NFC",
     formule: t.o.name, abonnement: t.p ? t.p.name : "Aucun", total: fmt(t.total), parrain: ref || "Aucun", reste_a_facturer_apres_appel: t.o.later ? fmt(t.o.later) + (state.offer === "pack" ? " (logo, facturé par le designer)" : " (design de la carte)") : "Rien", code_parrainage_du_client: state.myCode, lien_parrainage_du_client: myLink(),
     nom: state.info.nom, activite: state.info.activite, email: state.info.email, telephone: state.info.telephone,
     liens: state.info.liens, adresse: state.info.adresse, message: state.info.message || ""
@@ -667,7 +667,7 @@ document.getElementById("devisForm").addEventListener("submit", function (e) {
   document.getElementById("devisErr").hidden = ok;
   if (!ok) return;
   ["nom", "email", "telephone", "activite", "besoin"].forEach(function (k) { data[k] = (f.elements[k].value || "").trim(); });
-  data._subject = "Demande de devis — site sur mesure — " + data.nom;
+  data._subject = "Demande de devis — site sur mesure — " + data.nom + " — parrain : " + (ref || "aucun");
   data.parrain = ref || "Aucun";
   var btn = f.querySelector(".devis-send"); btn.disabled = true; btn.textContent = "Envoi…";
   fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
