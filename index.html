@@ -234,6 +234,20 @@ section{padding:4rem 1.5rem}
 .jeremy-scroll-col{height:200px}
 .tab-content.active{grid-template-columns:repeat(2,1fr)}
 }
+
+/* === Correctifs mobile (n'affecte pas l'ordinateur) === */
+@media(max-width:768px){
+.clients-slider-outer{flex-wrap:wrap;justify-content:center;gap:.8rem}
+.clients-slider-wrapper{flex:0 0 100%;width:100%;order:0}
+.slider-arrow{order:1;width:46px;height:46px}
+.jeremy-block{grid-template-columns:1fr;grid-template-areas:"thumbs" "info"}
+.jeremy-scroll-col{height:230px;border-right:none;border-bottom:1px solid rgba(255,255,255,.06)}
+.jeremy-info{padding:1.4rem}
+.jeremy-channel-name{font-size:1.35rem;word-break:break-word}
+.jeremy-stats{gap:1.2rem 1.6rem}
+.jeremy-cta{margin-top:1.2rem}
+}
+@media(hover:none) and (pointer:coarse){#cursor,#cursor-glow{display:none!important}}
 </style>
 </head>
 <body>
