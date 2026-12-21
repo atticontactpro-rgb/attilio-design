@@ -79,10 +79,11 @@ a.cell:hover .lbl { color: var(--grey); }
 
 /* Tuiles étapes */
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.tile { aspect-ratio: .82; padding: 9px 9px 10px; display: flex; flex-direction: column; justify-content: space-between; border: var(--line); min-width: 0; }
+.tile { min-height: 190px; gap: 10px; padding: 9px 9px 10px; display: flex; flex-direction: column; justify-content: space-between; border: var(--line); min-width: 0; }
 .tile .n { font-size: 24px; line-height: .9; }
 .tile .t { font-size: clamp(13px, 4.1vw, 18px); line-height: .92; margin-top: 3px; white-space: nowrap; }
 .tile .g { width: 34px; height: 34px; }
+.tile .d { margin: 7px 0 0; font-size: 11.5px; font-weight: 600; line-height: 1.3; }
 .t1 { background: var(--grey); }
 .t2 { background: var(--wine); color: #fff; border-color: var(--wine); }
 .t3 { background: var(--wine-soft); }
@@ -145,19 +146,12 @@ a.cell:hover .lbl { color: var(--grey); }
 
   <div class="sec"><h2 class="cond">Comment ça marche</h2><span>3 ÉTAPES</span></div>
   <div class="tiles">
-    <div class="tile t1"><div><span class="n cond">01</span><div class="t cond">Personnalise</div></div>
+    <div class="tile t1"><div><span class="n cond">01</span><div class="t cond">Personnalise</div><p class="d">Ton design, tes couleurs et ta page avec tous tes liens.</p></div>
       <svg class="g" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="8" width="30" height="20" fill="#111"/></svg></div>
-    <div class="tile t2"><div><span class="n cond">02</span><div class="t cond">Commande</div></div>
+    <div class="tile t2"><div><span class="n cond">02</span><div class="t cond">Commande</div><p class="d">En ligne en quelques clics, livrée chez toi.</p></div>
       <svg class="g" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#fff"/></svg></div>
-    <div class="tile t3"><div><span class="n cond">03</span><div class="t cond">Connecte</div></div>
+    <div class="tile t3"><div><span class="n cond">03</span><div class="t cond">Connecte</div><p class="d">Approche ta carte d'un téléphone : ta page s'ouvre, sans appli.</p></div>
       <svg class="g" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 4l26 13L4 30z" fill="#111"/></svg></div>
-  </div>
-  <div class="explain">
-    <ol>
-      <li><b>01</b><span>Personnalise ta carte : ton design, tes couleurs, et ta page avec tous tes liens.</span></li>
-      <li><b>02</b><span>Commande en ligne en quelques clics. Ta carte est fabriquée puis livrée chez toi.</span></li>
-      <li><b>03</b><span>Connecte-toi avec les gens : approche ta carte d'un téléphone, ta page s'ouvre, sans appli.</span></li>
-    </ol>
   </div>
 
   <div class="sec"><h2 class="cond">Sur mesure</h2><span>SI BESOIN</span></div>
@@ -181,7 +175,7 @@ var MERLIN = {
   prenom: "Merlin",
   nom: "",
   role: "Cartes de visite NFC",
-  telephone: "",          // ex. "+33612345678"
+  telephone: "+33663138001",        // ex. "+33612345678"
   instagram: ""           // ex. "merlin.nfc" (sans le @)
 };
 /* =========================== */
