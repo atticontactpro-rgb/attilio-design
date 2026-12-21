@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merlin — Carte NFC</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800&family=Permanent+Marker&display=swap">
+<style>
+:root {
+  --paper: #efedea; --ink: #111010; --red: #f00500; --white: #fff; --grey: #6f6b68;
+  --tape: rgba(255,255,255,.72);
+  --display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --hand: "Permanent Marker", "Comic Sans MS", cursive;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body);
+  padding: 22px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px));
+  overflow-x: hidden;
+}
+body::after {
+  content: "NFC"; position: fixed; right: -30px; bottom: -60px; z-index: 0;
+  font-family: var(--display); font-size: 260px; line-height: 1; color: rgba(17,16,16,.05); pointer-events: none;
+}
+.wrap { position: relative; z-index: 1; max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; }
+.tape { position: absolute; width: 74px; height: 22px; background: var(--tape); box-shadow: 0 1px 3px rgba(0,0,0,.12); z-index: 3; }
+
+/* En-tête */
+.hero { display: grid; grid-template-columns: 132px 1fr; align-items: end; gap: 14px; margin-top: 10px; }
+.avatar {
+  position: relative; width: 132px; height: 132px; background: var(--white); padding: 6px;
+  box-shadow: 0 10px 22px rgba(0,0,0,.18); transform: rotate(-2deg);
+}
+.avatar .in {
+  width: 100%; height: 100%; background: var(--ink); color: var(--white);
+  display: grid; place-items: center; font-family: var(--display); font-size: 74px; line-height: 1;
+}
+.avatar .in b { color: var(--red); font-weight: 400; }
+.avatar .tape { top: -9px; left: 29px; }
+.who { min-width: 0; padding-bottom: 4px; }
+.hi { font-family: var(--hand); color: var(--red); font-size: 19px; }
+.name { margin: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(44px, 14vw, 60px); line-height: .9; }
+.role { margin: 8px 0 0; font-weight: 700; font-size: 13.5px; color: var(--grey); }
+
+/* Bande */
+.strip { margin: 26px 0 0; background: var(--ink); color: var(--white); overflow: hidden; white-space: nowrap; font-family: var(--display); font-size: 18px; letter-spacing: .08em; padding: 9px 0; }
+.strip .track { display: inline-block; animation: slide 18s linear infinite; }
+.strip b { color: var(--red); font-weight: 400; margin: 0 14px; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* Bouton contact */
+.save {
+  margin: 28px 0 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+  border: 0; cursor: pointer; background: var(--red); color: var(--white);
+  font-family: var(--display); font-size: 23px; letter-spacing: .04em; text-transform: uppercase;
+  padding: 18px 16px; box-shadow: 6px 6px 0 var(--ink); transition: transform .15s;
+}
+.save:hover { transform: scale(1.02); }
+.note { text-align: center; font-family: var(--hand); font-size: 15px; color: var(--grey); margin: 10px 0 0; }
+
+/* Liens */
+.label { font-family: var(--hand); font-size: 22px; color: var(--red); margin: 34px 0 10px; }
+.links { display: flex; flex-direction: column; gap: 14px; }
+.link {
+  display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); background: var(--white);
+  padding: 15px 18px; font-weight: 800; font-size: 17px; box-shadow: 4px 5px 0 var(--ink); border: 2px solid var(--ink);
+  transition: transform .18s, background .18s, color .18s;
+}
+.link:hover { background: var(--ink); color: var(--white); transform: translateY(-2px); }
+.link svg { width: 24px; height: 24px; flex: none; }
+.link .txt { display: flex; flex-direction: column; min-width: 0; }
+.link .txt span { overflow-wrap: anywhere; }
+.link small { font-weight: 500; font-size: 12px; opacity: .65; }
+.link .arrow { margin-left: auto; font-family: var(--display); font-size: 22px; color: var(--red); }
+.link.red { background: var(--red); color: var(--white); }
+.link.red .arrow { color: var(--white); }
+.link.red:hover { background: var(--ink); }
+.link.dark { background: var(--ink); color: var(--white); box-shadow: 4px 5px 0 var(--red); }
+.link.dark:hover { background: var(--red); }
+.link.dark .arrow { color: var(--red); }
+.link.dark:hover .arrow { color: var(--white); }
+
+/* Étapes */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.step {
+  position: relative; display: grid; grid-template-columns: 58px 1fr; gap: 14px; align-items: center;
+  background: var(--white); border: 2px solid var(--ink); box-shadow: 4px 5px 0 var(--ink); padding: 14px 16px;
+}
+.step:nth-child(2) { transform: rotate(.6deg); }
+.step:nth-child(3) { transform: rotate(-.5deg); }
+.step + .step { margin-top: 30px; }
+.step + .step::before {
+  content: ""; position: absolute; left: 44px; top: -30px; width: 2px; height: 28px;
+  background: repeating-linear-gradient(var(--ink) 0 5px, transparent 5px 9px);
+}
+.step .ic { width: 58px; height: 58px; background: var(--paper); border: 2px solid var(--ink); display: grid; place-items: center; position: relative; }
+.step .ic svg { width: 30px; height: 30px; }
+.step .n {
+  position: absolute; top: -12px; left: -12px; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--red); color: var(--white); display: grid; place-items: center;
+  font-family: var(--display); font-size: 15px; border: 2px solid var(--ink);
+}
+.step h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 22px; letter-spacing: .02em; text-transform: uppercase; line-height: 1; }
+.step p { margin: 5px 0 0; font-size: 14px; font-weight: 500; color: #3d3a38; line-height: 1.4; }
+
+/* Service */
+.service {
+  position: relative; margin-top: 34px; background: var(--ink); color: var(--white); padding: 22px 18px 20px;
+  box-shadow: 6px 6px 0 var(--red); transform: rotate(-.6deg);
+}
+.service .tape { top: -10px; left: 50%; margin-left: -37px; }
+.service .k { font-family: var(--hand); color: #ff5a4f; font-size: 18px; }
+.service h2 { margin: 4px 0 10px; font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1; text-transform: uppercase; }
+.service ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.service li { display: flex; gap: 10px; font-size: 14.5px; font-weight: 600; line-height: 1.4; }
+.service li svg { flex: none; margin-top: 2px; }
+
+.badge { margin-top: 16px; text-align: center; font-size: 12px; font-weight: 700; }
+.badge a { color: var(--ink); text-decoration: none; opacity: .75; }
+.badge a b { font-family: var(--display); font-weight: 400; font-size: 14px; letter-spacing: .1em; color: var(--red); }
+.badge a:hover { opacity: 1; }
+
+a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .strip .track { animation: none; } * { transition: none !important; } }
+@media (max-width: 360px) { .hero { grid-template-columns: 108px 1fr; } .avatar { width: 108px; height: 108px; } .avatar .in { font-size: 60px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="avatar"><div class="in">M<b>.</b></div><span class="tape"></span></div>
+    <div class="who">
+      <h1 class="name">Merlin</h1>
+      <p class="role" id="role">Cartes de visite NFC</p>
+    </div>
+  </div>
+
+  <div class="strip" aria-hidden="true"><div class="track">CARTE NFC<b>•</b>PAGE PERSO<b>•</b>SITE SUR MESURE<b>•</b>UN SEUL GESTE<b>•</b>CARTE NFC<b>•</b>PAGE PERSO<b>•</b>SITE SUR MESURE<b>•</b>UN SEUL GESTE<b>•</b></div></div>
+
+  <button class="save" id="save" type="button">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>
+    Enregistrer mon contact
+  </button>
+  <p class="note">↑ Ajoute ma fiche à ton répertoire</p>
+
+  <p class="label">Me contacter →</p>
+  <div class="links" id="contact"></div>
+
+  <p class="label">Comment ça marche →</p>
+  <ol class="steps">
+    <li class="step">
+      <div class="ic"><span class="n">1</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg>
+      </div>
+      <div><h3>Personnalise ta carte</h3><p>Ton design, tes couleurs, et ta page avec tous tes liens : Instagram, téléphone, site…</p></div>
+    </li>
+    <li class="step">
+      <div class="ic"><span class="n">2</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>
+      </div>
+      <div><h3>Commande</h3><p>Paiement en ligne en quelques clics. Ta carte est fabriquée puis livrée chez toi.</p></div>
+    </li>
+    <li class="step">
+      <div class="ic"><span class="n">3</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/><path d="M19.5 8.5a4 4 0 010 5M21.8 6.5a7 7 0 010 9"/></svg>
+      </div>
+      <div><h3>Connecte-toi avec les gens</h3><p>Approche ta carte d'un téléphone : ta page s'ouvre, sans appli. Ton contact est enregistré en une seconde.</p></div>
+    </li>
+  </ol>
+
+  <section class="service" aria-labelledby="t-service">
+    <span class="tape"></span>
+    <span class="k">Besoin d'un coup de main ?</span>
+    <h2 id="t-service">On s'occupe de tout</h2>
+    <ul>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff5a4f" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Service de personnalisation : on crée le design de ta carte avec toi.</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff5a4f" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Création de site sur mesure pour ton activité, si besoin.</li>
+    </ul>
+  </section>
+
+  <p class="label">Toi aussi →</p>
+  <div class="links">
+    <a class="link dark" href="https://tapetacarte.fr/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M14 10a3 3 0 010 4M16.5 8a6 6 0 010 8"/></svg>
+      <span class="txt"><span>Commander ma carte NFC</span><small>tapetacarte.fr</small></span><span class="arrow">→</span>
+    </a>
+  </div>
+  <p class="badge"><a href="https://tapetacarte.fr/">Carte créée par <b>ATTI-NFC</b></a></p>
+</div>
+
+<script>
+/* ===== Infos de Merlin ===== */
+var MERLIN = {
+  prenom: "Merlin",
+  nom: "",
+  role: "Cartes de visite NFC",
+  telephone: "",          // ex. "+33612345678"
+  instagram: ""           // ex. "merlin.nfc" (sans le @)
+};
+/* =========================== */
+
+var full = (MERLIN.prenom + " " + MERLIN.nom).trim();
+document.getElementById("role").textContent = MERLIN.role;
+var box = document.getElementById("contact");
+function add(cls, href, icon, small, big) {
+  var a = document.createElement("a");
+  a.className = "link " + cls; a.href = href;
+  if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; }
+  a.innerHTML = icon + '<span class="txt"><small></small><span></span></span><span class="arrow">→</span>';
+  a.querySelector("small").textContent = small; a.querySelector(".txt span").textContent = big;
+  box.appendChild(a);
+}
+if (MERLIN.telephone) {
+  add("red", "tel:" + MERLIN.telephone.replace(/\s/g, ""),
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A18 18 0 013 5a2 2 0 012-2z"/></svg>',
+    "Téléphone", MERLIN.telephone.replace(/^\+33(\d)(\d{2})(\d{2})(\d{2})(\d{2})$/, "+33 $1 $2 $3 $4 $5"));
+}
+if (MERLIN.instagram) {
+  add("", "https://instagram.com/" + MERLIN.instagram,
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+    "Instagram", "@" + MERLIN.instagram);
+}
+if (!box.children.length) { box.previousElementSibling.hidden = true; box.hidden = true; }
+
+document.getElementById("save").addEventListener("click", function () {
+  var v = ["BEGIN:VCARD", "VERSION:3.0", "N:" + MERLIN.nom + ";" + MERLIN.prenom + ";;;", "FN:" + full, "TITLE:" + MERLIN.role]
+    .concat(MERLIN.telephone ? ["TEL;TYPE=CELL:" + MERLIN.telephone] : [])
+    .concat(MERLIN.instagram ? ["X-SOCIALPROFILE;TYPE=instagram:https://instagram.com/" + MERLIN.instagram] : [])
+    .concat(["URL:https://attilio-design.com/card-merlin/", "END:VCARD"]).join("\r\n");
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([v], { type: "text/vcard" }));
+  a.download = full.replace(/\s+/g, "-") + ".vcf";
+  document.body.appendChild(a); a.click(); a.remove();
+});
+</script>
+</body>
+</html>
