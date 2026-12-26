@@ -71,6 +71,10 @@ a.cell:hover .lbl { color: var(--grey); }
 .save .l .lbl { color: #a9a6a1; }
 .save .l .cond { display: block; font-size: 38px; line-height: .9; margin-top: 2px; }
 .save .r { border-left: 2px solid var(--bg); margin: 8px; background: var(--bg); color: var(--ink); display: grid; place-items: center; padding: 0 16px; font-size: 30px; }
+.save.share { margin-top: 8px; background: var(--bg); color: var(--ink); }
+.save.share .l .lbl { color: var(--muted); }
+.save.share .r { background: var(--ink); color: var(--bg); border-left: 0; }
+.save.share:hover .r { background: var(--wine); }
 .save:hover .r { background: var(--wine); color: #fff; }
 
 /* Section */
@@ -80,7 +84,7 @@ a.cell:hover .lbl { color: var(--grey); }
 
 /* Tuiles étapes */
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.tile { gap: 10px; padding: 9px 9px 10px; display: flex; flex-direction: column; justify-content: space-between; border: var(--line); min-width: 0; }
+.tile { overflow: hidden; gap: 10px; padding: 9px 9px 10px; display: flex; flex-direction: column; justify-content: space-between; border: var(--line); min-width: 0; }
 .tile .n { font-size: 24px; line-height: .9; }
 .tile .t { font-size: clamp(13px, 4.1vw, 18px); line-height: .92; margin-top: 3px; white-space: nowrap; }
 .tile .g { width: 34px; height: 34px; }
@@ -144,6 +148,10 @@ a.cell:hover .lbl { color: var(--grey); }
     <span class="l"><span class="lbl">Mon contact</span><span class="cond">Enregistrer</span></span>
     <span class="r cond" aria-hidden="true">+</span>
   </button>
+  <button class="save share" id="shareBtn" type="button">
+    <span class="l"><span class="lbl">Ma page</span><span class="cond st">Partager</span></span>
+    <span class="r" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M4 12v8h16v-8M12 3v13M7 8l5-5 5 5"/></svg></span>
+  </button>
 
   <div class="sec"><h2 class="cond">Comment ça marche</h2><span>3 ÉTAPES</span></div>
   <div class="tiles">
@@ -204,6 +212,21 @@ document.getElementById("save").addEventListener("click", function () {
   a.download = full.replace(/\s+/g, "-") + ".vcf";
   document.body.appendChild(a); a.click(); a.remove();
 });
+</script>
+<script>
+/* Bouton Partager : ouvre le menu de partage du téléphone (SMS, WhatsApp, Insta, Copier...) */
+(function () {
+  var b = document.getElementById("shareBtn"); if (!b) return;
+  var url = location.origin + location.pathname;
+  b.addEventListener("click", function () {
+    var d = { title: document.title, text: "Voici ma carte de visite :", url: url };
+    if (navigator.share) { navigator.share(d).catch(function () {}); return; }
+    var t = b.querySelector(".st"), o = t.textContent;
+    var done = function () { t.textContent = "Lien copié !"; setTimeout(function () { t.textContent = o; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt("Copie le lien :", url); });
+    else window.prompt("Copie le lien :", url);
+  });
+})();
 </script>
 </body>
 </html>

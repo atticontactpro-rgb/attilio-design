@@ -57,6 +57,13 @@ h1 { margin: 10px 0 0; font-family: var(--display); font-weight: 400; text-trans
   padding: 17px 16px; box-shadow: 5px 5px 0 var(--ink); transition: transform .15s;
 }
 .save:hover { transform: translateY(-2px); }
+.share-btn {
+  margin: 14px 0 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--card); color: var(--ink); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); cursor: pointer;
+  font-family: var(--display); font-size: 20px; letter-spacing: .04em; text-transform: uppercase; padding: 14px 16px;
+}
+.share-btn:hover { background: var(--ink); color: #fff; }
+
 
 /* 4-5. Rubriques */
 .label { font-family: var(--display); font-size: 22px; letter-spacing: .03em; text-transform: uppercase; margin: 32px 0 10px; }
@@ -104,6 +111,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>
     Enregistrer mon contact
   </button>
+  <button class="share-btn" id="shareBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M4 12v8h16v-8M12 3v13M7 8l5-5 5 5"/></svg><span class="st">Partager ma page</span></button>
 
   <p class="label">Mon travail <b>→</b></p>
   <div class="links">
@@ -145,6 +153,21 @@ document.getElementById('save').addEventListener('click', function () {
   a.download = 'Yann-Monier.vcf';
   document.body.appendChild(a); a.click(); a.remove();
 });
+</script>
+<script>
+/* Bouton Partager : ouvre le menu de partage du téléphone (SMS, WhatsApp, Insta, Copier...) */
+(function () {
+  var b = document.getElementById("shareBtn"); if (!b) return;
+  var url = location.origin + location.pathname;
+  b.addEventListener("click", function () {
+    var d = { title: document.title, text: "Voici ma carte de visite :", url: url };
+    if (navigator.share) { navigator.share(d).catch(function () {}); return; }
+    var t = b.querySelector(".st"), o = t.textContent;
+    var done = function () { t.textContent = "Lien copié !"; setTimeout(function () { t.textContent = o; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt("Copie le lien :", url); });
+    else window.prompt("Copie le lien :", url);
+  });
+})();
 </script>
 </body>
 </html>

@@ -40,10 +40,17 @@ h1 { margin: 6px 0 0; text-align: center; font-family: var(--display); font-weig
   background: var(--card); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
   padding: 15px 18px; font-weight: 800; font-size: 16.5px; font-family: inherit; cursor: pointer;
 }
+.share-btn {
+  margin: 14px 0 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--card); color: var(--ink); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); cursor: pointer;
+  font-family: var(--display); font-size: 20px; letter-spacing: .04em; text-transform: uppercase; padding: 14px 16px;
+}
+.share-btn:hover { background: var(--ink); color: #fff; }
 .save { justify-content: center; background: var(--accent); color: #fff; margin-top: 8px; font-family: var(--display); font-weight: 400; font-size: 21px; letter-spacing: .04em; text-transform: uppercase; }
 .link .arrow { margin-left: auto; color: var(--accent); font-family: var(--display); font-size: 20px; }
 .link:hover { transform: translateY(-2px); }
 
+.share-btn { margin-top: 0; }
 /* --- ATTI-NFC : à garder sur toutes les pages client --- */
 .atti { margin-top: 30px; display: grid; gap: 10px; justify-items: center; }
 .atti-cta {
@@ -68,6 +75,7 @@ h1 { margin: 6px 0 0; text-align: center; font-family: var(--display); font-weig
   <h1 id="name"></h1>
   <p class="role" id="role"></p>
   <button class="save" id="save" type="button">Enregistrer mon contact</button>
+  <button class="share-btn" id="shareBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M4 12v8h16v-8M12 3v13M7 8l5-5 5 5"/></svg><span class="st">Partager ma page</span></button>
   <div id="links" style="display:grid; gap:12px; margin-top:6px;"></div>
 
   <!-- ===== ATTI-NFC (ne pas supprimer) ===== -->
@@ -133,6 +141,21 @@ document.getElementById("save").addEventListener("click", function () {
   a.download = full.replace(/\s+/g, "-") + ".vcf";
   document.body.appendChild(a); a.click(); a.remove();
 });
+</script>
+<script>
+/* Bouton Partager : ouvre le menu de partage du téléphone (SMS, WhatsApp, Insta, Copier...) */
+(function () {
+  var b = document.getElementById("shareBtn"); if (!b) return;
+  var url = location.origin + location.pathname;
+  b.addEventListener("click", function () {
+    var d = { title: document.title, text: "Voici ma carte de visite :", url: url };
+    if (navigator.share) { navigator.share(d).catch(function () {}); return; }
+    var t = b.querySelector(".st"), o = t.textContent;
+    var done = function () { t.textContent = "Lien copié !"; setTimeout(function () { t.textContent = o; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt("Copie le lien :", url); });
+    else window.prompt("Copie le lien :", url);
+  });
+})();
 </script>
 </body>
 </html>

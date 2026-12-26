@@ -91,17 +91,15 @@ body::after {
     transition: transform .15s, box-shadow .15s;
 }
 .save:hover { transform: scale(1.02); }
-/* Qui es-tu ? (champs prénom / nom) */
-.whoami { margin: 30px 0 0; position: relative; background: var(--white); border: 2px solid var(--ink); padding: 14px 14px 16px; box-shadow: 4px 5px 0 var(--ink); transform: rotate(-.6deg); }
-.whoami .tape { top: -10px; left: 50%; margin-left: -37px; }
-.whoami p { margin: 0 0 10px; font-family: var(--hand); color: var(--red); font-size: 18px; line-height: 1.2; }
-.whoami .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.whoami input { width: 100%; min-width: 0; font: 700 16px var(--body); color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: 0; padding: 12px 10px; -webkit-appearance: none; appearance: none; }
-.whoami input::placeholder { color: var(--grey); font-weight: 500; }
-.whoami input:focus { outline: 3px solid var(--red); outline-offset: 1px; }
-.whoami + .save { margin-top: 18px; }
 .save.cal { background: var(--ink); box-shadow: 6px 6px 0 var(--red); margin-top: 16px; font-size: 20px; }
 .save[hidden] { display: none; }
+.share-btn {
+  margin: 14px 0 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--white); color: var(--ink); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); cursor: pointer;
+  font-family: var(--display); font-size: 20px; letter-spacing: .04em; text-transform: uppercase; padding: 14px 16px;
+}
+.share-btn:hover { background: var(--ink); color: #fff; }
+.share-btn { margin-top: 18px; box-shadow: 4px 5px 0 var(--ink); }
 .note { text-align: center; font-family: var(--hand); font-size: 15px; color: var(--grey); margin: 10px 0 0; }
 
 /* Liens */
@@ -163,14 +161,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 
   <div class="strip" aria-hidden="true"><div class="track">MINIATURES YT<b>•</b>MONTAGE VIDÉO<b>•</b>BRANDING<b>•</b>MOTION DESIGN<b>•</b>PRINT<b>•</b>WEB<b>•</b>MINIATURES YT<b>•</b>MONTAGE VIDÉO<b>•</b>BRANDING<b>•</b>MOTION DESIGN<b>•</b>PRINT<b>•</b>WEB<b>•</b></div></div>
 
-  <div class="whoami">
-    <span class="tape"></span>
-    <p>Dis-moi qui tu es pour que je t'enregistre aussi&nbsp;:</p>
-    <div class="row">
-      <input id="vPrenom" type="text" name="prenom" placeholder="Prénom" autocomplete="given-name" autocapitalize="words" enterkeyhint="next">
-      <input id="vNom" type="text" name="nom" placeholder="Nom" autocomplete="family-name" autocapitalize="words" enterkeyhint="done">
-    </div>
-  </div>
 
   <button class="save" id="save" type="button">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>
@@ -181,6 +171,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
     Ajouter le rappel (J+7)
   </button>
   <p class="note" id="note">↑ Ma fiche dans ton répertoire + un petit rappel dans 7 jours</p>
+  <button class="share-btn" id="shareBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M4 12v8h16v-8M12 3v13M7 8l5-5 5 5"/></svg><span class="st">Partager ma page</span></button>
 
   <p class="label">Mon travail →</p>
   <div class="links">
@@ -231,37 +222,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 
 <script>
 (function () {
-  var FORM_ENDPOINT = 'https://formspree.io/f/xojyjglz';
   var PAGE = 'https://attilio-design.com/card/';
   var isAndroid = /android/i.test(navigator.userAgent);
-  var sent = false;
 
   function download(content, type, filename) {
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([content], {type: type}));
     a.download = filename;
     document.body.appendChild(a); a.click(); a.remove();
-  }
-
-  // 1) Envoie le prénom / nom du visiteur à Attilio (par email via Formspree)
-  function sendVisitor() {
-    var prenom = document.getElementById('vPrenom').value.trim();
-    var nom = document.getElementById('vNom').value.trim();
-    if (sent || (!prenom && !nom)) return;
-    sent = true;
-    var who = (prenom + ' ' + nom).trim();
-    try {
-      fetch(FORM_ENDPOINT, {
-        method: 'POST', keepalive: true,
-        headers: {'Accept': 'application/json', 'Content-Type': 'application/json'},
-        body: JSON.stringify({
-          _subject: 'Carte NFC : ' + who + ' t\'a enregistré',
-          prenom: prenom, nom: nom, source: 'Carte NFC /card/',
-          date: new Date().toLocaleString('fr-FR'),
-          message: who + ' vient d\'enregistrer ton contact depuis ta carte NFC.'
-        })
-      }).catch(function () {});
-    } catch (e) {}
   }
 
   // 2) Fiche contact d'Attilio
@@ -319,7 +287,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
   var calBtn = document.getElementById('cal');
   var note = document.getElementById('note');
   document.getElementById('save').addEventListener('click', function () {
-    sendVisitor();
     saveContact();
     calBtn.hidden = false;
     note.textContent = '↑ Encore un clic pour le rappel dans 7 jours';
@@ -331,5 +298,20 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 })();
 </script>
 
+<script>
+/* Bouton Partager : ouvre le menu de partage du téléphone (SMS, WhatsApp, Insta, Copier...) */
+(function () {
+  var b = document.getElementById("shareBtn"); if (!b) return;
+  var url = location.origin + location.pathname;
+  b.addEventListener("click", function () {
+    var d = { title: document.title, text: "Voici ma carte de visite :", url: url };
+    if (navigator.share) { navigator.share(d).catch(function () {}); return; }
+    var t = b.querySelector(".st"), o = t.textContent;
+    var done = function () { t.textContent = "Lien copié !"; setTimeout(function () { t.textContent = o; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt("Copie le lien :", url); });
+    else window.prompt("Copie le lien :", url);
+  });
+})();
+</script>
 </body>
 </html>
